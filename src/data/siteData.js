@@ -27,11 +27,11 @@ export const BRAND = {
 
 export const NAV_LINKS = [
   { label: 'خانه', href: '#hero' },
-  { label: 'چرا راکسل', href: '#why-us' },
   { label: 'تولیدات', href: '#categories' },
+  { label: 'چرا راکسل', href: '#why-us' },
+  { label: 'مشتریان', href: '#clients' },
   { label: 'چاپ و بسته‌بندی', href: '#services' },
   { label: 'محصولات منتخب', href: '#showcase' },
-  { label: 'مشتریان', href: '#clients' },
   { label: 'مجله تخصصی', href: '#magazine' },
   { label: 'ارتباط با ما', href: '#contact' },
 ];

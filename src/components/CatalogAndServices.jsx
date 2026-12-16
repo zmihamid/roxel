@@ -16,6 +16,72 @@ import {
   MAGAZINE_POSTS,
 } from '../data/siteData';
 
+export function ProductCategories({ onSelectCategory }) {
+  const handleCategoryCardClick = (filterKey) => {
+    onSelectCategory(filterKey);
+    const el = document.getElementById('showcase');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <section id="categories" className="px-3 sm:px-6 py-12 md:py-14">
+      <div className="mx-auto max-w-[1380px]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+          <div>
+            <span className="text-xs font-extrabold text-[#DCB239] tracking-wide">
+              سبد کامل محصولات پلیمری
+            </span>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#051429]">
+              تولیدات {BRAND.name}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleCategoryCardClick('all')}
+            className="inline-flex cursor-pointer items-center gap-2 self-start sm:self-auto rounded-full border-2 border-[#051429]/15 px-5 py-2 text-xs font-extrabold text-[#051429] transition-all hover:border-[#DCB239] hover:bg-[#051429] hover:text-[#DCB239]"
+          >
+            <span>مشاهده همه محصولات</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => handleCategoryCardClick(cat.filterKey)}
+              className="group flex cursor-pointer flex-col items-center text-center focus:outline-none"
+            >
+              {/* Gold Circular Backdrop with Floating Product Photo */}
+              <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 items-center justify-center">
+                <div className="absolute inset-2 rounded-full bg-gradient-to-br from-[#DCB239] via-[#D6B14C] to-[#B68E28] shadow-[0_10px_25px_rgba(220,178,57,0.35)] transition-transform duration-300 group-hover:scale-105" />
+                <div className="relative z-10 h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-4 border-white bg-white shadow-md transition-transform duration-300 group-hover:-translate-y-1.5">
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* White Pill Label Button */}
+              <span className="-mt-3 relative z-20 inline-flex items-center justify-center rounded-full border border-[#051429]/15 bg-white px-5 py-2 text-xs sm:text-sm font-extrabold text-[#051429] shadow-[0_4px_14px_rgba(5,20,41,0.1)] transition-all duration-300 group-hover:border-[#DCB239] group-hover:bg-[#051429] group-hover:text-[#DCB239]">
+                {cat.title}
+              </span>
+              <span className="mt-1.5 text-[11px] font-medium text-slate-400">
+                {cat.en}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function CatalogAndServices({
   activeCategory,
   onSelectCategory,
@@ -27,70 +93,8 @@ export default function CatalogAndServices({
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.categoryKey === activeCategory);
 
-  const handleCategoryCardClick = (filterKey) => {
-    onSelectCategory(filterKey);
-    const el = document.getElementById('showcase');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <>
-      {/* Section: 12 Product Categories Grid (Gold Circular Backdrops + White Pills) */}
-      <section id="categories" className="px-3 sm:px-6 py-14 md:py-16">
-        <div className="mx-auto max-w-[1380px]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-            <div>
-              <span className="text-xs font-extrabold text-[#DCB239] tracking-wide">
-                سبد کامل محصولات پلیمری
-              </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#051429]">
-                تولیدات {BRAND.name}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => handleCategoryCardClick('all')}
-              className="inline-flex cursor-pointer items-center gap-2 self-start sm:self-auto rounded-full border-2 border-[#051429]/15 px-5 py-2 text-xs font-extrabold text-[#051429] transition-all hover:border-[#DCB239] hover:bg-[#051429] hover:text-[#DCB239]"
-            >
-              <span>مشاهده همه محصولات</span>
-              <ArrowLeft className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10">
-            {PRODUCT_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => handleCategoryCardClick(cat.filterKey)}
-                className="group flex cursor-pointer flex-col items-center text-center focus:outline-none"
-              >
-                {/* Gold Circular Backdrop with Floating Product Photo */}
-                <div className="relative flex h-36 w-36 sm:h-40 sm:w-40 items-center justify-center">
-                  <div className="absolute inset-2 rounded-full bg-gradient-to-br from-[#DCB239] via-[#D6B14C] to-[#B68E28] shadow-[0_10px_25px_rgba(220,178,57,0.35)] transition-transform duration-300 group-hover:scale-105" />
-                  <div className="relative z-10 h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-4 border-white bg-white shadow-md transition-transform duration-300 group-hover:-translate-y-1.5">
-                    <img
-                      src={cat.image}
-                      alt={cat.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* White Pill Label Button */}
-                <span className="-mt-3 relative z-20 inline-flex items-center justify-center rounded-full border border-[#051429]/15 bg-white px-5 py-2 text-xs sm:text-sm font-extrabold text-[#051429] shadow-[0_4px_14px_rgba(5,20,41,0.1)] transition-all duration-300 group-hover:border-[#DCB239] group-hover:bg-[#051429] group-hover:text-[#DCB239]">
-                  {cat.title}
-                </span>
-                <span className="mt-1.5 text-[11px] font-medium text-slate-400">
-                  {cat.en}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Section: Printing & Flexible Packaging Capabilities (2-Column Banners + Lists) */}
       <section

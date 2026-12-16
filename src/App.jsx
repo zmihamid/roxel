@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import WhyUsAndClients from './components/WhyUsAndClients';
-import CatalogAndServices from './components/CatalogAndServices';
+import CatalogAndServices, { ProductCategories } from './components/CatalogAndServices';
 import {
   Footer,
   QuoteModal,
@@ -22,6 +22,8 @@ export default function App() {
 
       <main>
         <HeroSection onOpenQuote={setQuoteSubject} />
+
+        <ProductCategories onSelectCategory={setActiveCategory} />
 
         <WhyUsAndClients
           onOpenQuote={setQuoteSubject}
