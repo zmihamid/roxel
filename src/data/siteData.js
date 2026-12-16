@@ -121,18 +121,14 @@ export const CLIENTS = [
 ];
 
 export const PRODUCT_CATEGORIES = [
-  { id: 'nylon', title: 'نایلون', en: 'LDPE Nylon', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
-  { id: 'nylex', title: 'نایلکس', en: 'HDPE Nylex', filterKey: 'nylon', image: '/images/hero-bags.jpg' },
-  { id: 'cellophane', title: 'سلفون', en: 'OPP / CPP', filterKey: 'food', image: '/images/service-packaging.jpg' },
+  { id: 'tablecloth', title: 'سفره یکبار مصرف', en: 'Disposable Tablecloth', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
+  { id: 'handle-nylon', title: 'نایلون دسته دار', en: 'Handle Nylon Bag', filterKey: 'nylon', image: '/images/hero-bags.jpg' },
+  { id: 'roll-trash-bag', title: 'کیسه زباله رولی', en: 'Roll Trash Bag', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
+  { id: 'bulk-trash-bag', title: 'کیسه زباله فله', en: 'Bulk Trash Bag', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
+  { id: 'cellophane-pouch', title: 'سلفون پاکتی', en: 'Cellophane Pouch', filterKey: 'pouch', image: '/images/product-pouch.jpg' },
+  { id: 'disposable-gloves', title: 'دستکش یکبار مصرف', en: 'Disposable Gloves', filterKey: 'nylon', image: '/images/service-packaging.jpg' },
+  { id: 'bubble-wrap', title: 'نایلون حباب دار', en: 'Bubble Wrap', filterKey: 'shrink', image: '/images/product-nylon.jpg' },
   { id: 'shrink', title: 'شیرینگ', en: 'Shrink Film', filterKey: 'shrink', image: '/images/factory-line.jpg' },
-  { id: 'food-pack', title: 'بسته‌بندی مواد غذایی', en: 'Food Packaging', filterKey: 'food', image: '/images/service-packaging.jpg' },
-  { id: 'roll-film', title: 'لفاف بسته‌بندی', en: 'Flexible Roll', filterKey: 'food', image: '/images/service-printing.jpg' },
-  { id: 'pouch', title: 'پاکت بسته‌بندی', en: 'Stand-Up Pouch', filterKey: 'pouch', image: '/images/product-pouch.jpg' },
-  { id: 'stretch', title: 'استرچ', en: 'Stretch Film', filterKey: 'shrink', image: '/images/factory-line.jpg' },
-  { id: 'zip-keep', title: 'زیپ کیپ', en: 'Zip-Lock Bag', filterKey: 'pouch', image: '/images/product-pouch.jpg' },
-  { id: 'handle-bag', title: 'پلاستیک دسته دار', en: 'Shopping Bag', filterKey: 'nylon', image: '/images/hero-bags.jpg' },
-  { id: 'composite', title: 'کیسه کامپوزیت', en: 'Composite Bag', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
-  { id: 'trash-bag', title: 'کیسه زباله', en: 'Trash Bag', filterKey: 'nylon', image: '/images/product-nylon.jpg' },
 ];
 
 export const PRINTING_SERVICES = [
