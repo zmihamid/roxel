@@ -97,12 +97,6 @@ export const VALUE_PROPS = [
     subtitle: 'بالاترین کیفیت مواد اولیه با قیمت اقتصادی',
     icon: 'coins',
   },
-  {
-    id: 'tour',
-    title: 'بازدید از خط تولید',
-    subtitle: 'امکان بازدید حضوری مشتریان از کارخانه',
-    icon: 'eye',
-  },
 ];
 
 export const WHY_US_STATS = [

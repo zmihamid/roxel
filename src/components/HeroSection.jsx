@@ -5,7 +5,6 @@ import {
   Factory,
   Truck,
   Coins,
-  Eye,
   ArrowLeft,
   PhoneCall,
 } from 'lucide-react';
@@ -15,7 +14,6 @@ const ICON_MAP = {
   factory: Factory,
   truck: Truck,
   coins: Coins,
-  eye: Eye,
 };
 
 export default function HeroSection({ onOpenQuote }) {
@@ -142,9 +140,9 @@ export default function HeroSection({ onOpenQuote }) {
           </div>
         </div>
 
-        {/* Overlapping 4-Column Value Proposition Bar */}
-        <div className="relative z-20 mx-auto -mt-12 md:-mt-16 max-w-[1260px] px-2 sm:px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100 rounded-2xl bg-white p-4 sm:p-5 shadow-feature-bar border border-slate-100">
+        {/* Overlapping 3-Column Value Proposition Bar */}
+        <div className="relative z-20 mx-auto -mt-12 md:-mt-16 max-w-[1100px] px-2 sm:px-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-100 rounded-2xl bg-white p-4 sm:p-5 shadow-feature-bar border border-slate-100">
             {VALUE_PROPS.map((item) => {
               const Icon = ICON_MAP[item.icon] || Factory;
               return (

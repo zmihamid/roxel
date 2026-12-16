@@ -2,7 +2,6 @@ import {
   Award,
   Layers,
   Clock,
-  Play,
   ShieldCheck,
   MapPin,
   Phone,
@@ -18,7 +17,7 @@ const STAT_ICONS = {
   clock: Clock,
 };
 
-export default function WhyUsAndClients({ onOpenQuote, onOpenFactoryModal }) {
+export default function WhyUsAndClients({ onOpenQuote }) {
   return (
     <>
       {/* Section: Why Roxel Plast + Factory Showcase */}
@@ -102,16 +101,6 @@ export default function WhyUsAndClients({ onOpenQuote, onOpenFactoryModal }) {
                 <ShieldCheck className="h-4 w-4 text-[#DCB239]" />
                 <span>استاندارد کیفی ISO 9001</span>
               </div>
-
-              {/* Center Play / Virtual Tour Button */}
-              <button
-                type="button"
-                onClick={onOpenFactoryModal}
-                aria-label="مشاهده معرفی خط تولید"
-                className="absolute inset-0 m-auto flex h-20 w-20 cursor-pointer items-center justify-center rounded-full bg-[#DCB239]/95 text-[#051429] shadow-[0_0_0_12px_rgba(220,178,57,0.25)] transition-all duration-300 hover:scale-110 hover:bg-[#DCB239]"
-              >
-                <Play className="h-8 w-8 fill-[#051429] mr-0.5" />
-              </button>
 
               {/* Bottom Caption */}
               <div className="absolute bottom-5 inset-x-5 rounded-2xl bg-[#051429]/70 p-4 backdrop-blur-md border border-white/15 text-white">
@@ -246,7 +235,7 @@ export default function WhyUsAndClients({ onOpenQuote, onOpenFactoryModal }) {
                 </div>
                 <div>
                   <span className="text-xs font-bold text-[#DCB239] block">
-                    پشتیبانی پس از فروش و بازدید حضوری
+                    پشتیبانی پس از فروش و پیگیری سفارش
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black text-white">
                     کارخانه تولید و چاپ
@@ -281,10 +270,10 @@ export default function WhyUsAndClients({ onOpenQuote, onOpenFactoryModal }) {
 
               <button
                 type="button"
-                onClick={() => onOpenQuote('هماهنگی بازدید حضوری از خط تولید کارخانه')}
+                onClick={() => onOpenQuote('پشتیبانی پس از فروش و پیگیری سفارش')}
                 className="w-full sm:w-auto inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-[#DCB239] bg-transparent px-6 py-2.5 text-sm font-bold text-[#DCB239] transition-all hover:bg-[#DCB239] hover:text-[#051429]"
               >
-                <span>هماهنگی بازدید از خط تولید</span>
+                <span>ارتباط با واحد پشتیبانی و فروش</span>
                 <ArrowLeft className="h-4 w-4" />
               </button>
             </div>

@@ -10,14 +10,12 @@ import {
   Footer,
   QuoteModal,
   ArticleModal,
-  FactoryTourModal,
 } from './components/FooterAndModals';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [quoteSubject, setQuoteSubject] = useState(null);
   const [activeArticle, setActiveArticle] = useState(null);
-  const [factoryModalOpen, setFactoryModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-white text-[#4A4A4A]">
@@ -34,10 +32,7 @@ export default function App() {
           onOpenQuote={setQuoteSubject}
         />
 
-        <WhyUsAndClients
-          onOpenQuote={setQuoteSubject}
-          onOpenFactoryModal={() => setFactoryModalOpen(true)}
-        />
+        <WhyUsAndClients onOpenQuote={setQuoteSubject} />
 
         <CatalogAndServices
           onOpenQuote={setQuoteSubject}
@@ -58,11 +53,6 @@ export default function App() {
       <ArticleModal
         article={activeArticle}
         onClose={() => setActiveArticle(null)}
-        onOpenQuote={setQuoteSubject}
-      />
-      <FactoryTourModal
-        open={factoryModalOpen}
-        onClose={() => setFactoryModalOpen(false)}
         onOpenQuote={setQuoteSubject}
       />
     </div>
