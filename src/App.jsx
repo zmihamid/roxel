@@ -2,7 +2,10 @@ import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import WhyUsAndClients from './components/WhyUsAndClients';
-import CatalogAndServices, { ProductCategories } from './components/CatalogAndServices';
+import CatalogAndServices, {
+  ProductCategories,
+  ProductShowcase,
+} from './components/CatalogAndServices';
 import {
   Footer,
   QuoteModal,
@@ -25,14 +28,18 @@ export default function App() {
 
         <ProductCategories onSelectCategory={setActiveCategory} />
 
+        <ProductShowcase
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          onOpenQuote={setQuoteSubject}
+        />
+
         <WhyUsAndClients
           onOpenQuote={setQuoteSubject}
           onOpenFactoryModal={() => setFactoryModalOpen(true)}
         />
 
         <CatalogAndServices
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
           onOpenQuote={setQuoteSubject}
           onOpenArticle={setActiveArticle}
         />

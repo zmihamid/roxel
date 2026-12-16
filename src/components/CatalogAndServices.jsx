@@ -82,17 +82,102 @@ export function ProductCategories({ onSelectCategory }) {
   );
 }
 
-export default function CatalogAndServices({
+export function ProductShowcase({
   activeCategory,
   onSelectCategory,
   onOpenQuote,
-  onOpenArticle,
 }) {
   const filteredProducts =
     activeCategory === 'all'
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.categoryKey === activeCategory);
 
+  return (
+    <section id="showcase" className="px-3 sm:px-6 py-12 md:py-14">
+      <div className="mx-auto max-w-[1380px]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
+          <div>
+            <span className="text-xs font-extrabold text-[#DCB239]">
+              کاتالوگ آنلاین بدون واسطه
+            </span>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#051429]">
+              محصولات منتخب {BRAND.name}
+            </h2>
+          </div>
+
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {PRODUCT_SHOWCASE_TABS.map((tab) => {
+              const active = activeCategory === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => onSelectCategory(tab.key)}
+                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold transition-all ${
+                    active
+                      ? 'bg-[#051429] text-[#DCB239] shadow-md'
+                      : 'bg-slate-100 text-[#4A4A4A] hover:bg-[#DCB239]/20 hover:text-[#051429]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 4-Column Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filteredProducts.map((product) => (
+            <div
+              key={product.id}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(5,20,41,0.12)]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
+                <img
+                  src={product.image}
+                  alt={product.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {/* Subtle Brand Watermark Badge (matching Saniya Plast product cards) */}
+                <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#051429]/75 px-2 py-0.5 text-[10px] font-bold text-[#DCB239] backdrop-blur-sm">
+                  {BRAND.name}
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col p-4">
+                <span className="text-[11px] font-semibold text-slate-400">
+                  {product.categoryLabel}
+                </span>
+                <h3 className="mt-1 text-sm font-extrabold text-[#D6B14C] leading-6 group-hover:text-[#051429] transition-colors">
+                  {product.title}
+                </h3>
+                <p className="mt-2 text-xs text-slate-500 leading-relaxed flex-1">
+                  {product.specs}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote(product.title)}
+                  className="mt-4 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#051429]/15 bg-slate-50 py-2.5 text-xs font-extrabold text-[#051429] transition-all hover:border-[#051429] hover:bg-[#051429] hover:text-[#DCB239]"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>استعلام قیمت و سفارش</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function CatalogAndServices({
+  onOpenQuote,
+  onOpenArticle,
+}) {
   return (
     <>
 
@@ -190,88 +275,8 @@ export default function CatalogAndServices({
         </div>
       </section>
 
-      {/* Section: Filterable Product Showcase */}
-      <section id="showcase" className="px-3 sm:px-6 py-14 md:py-16">
-        <div className="mx-auto max-w-[1380px]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
-            <div>
-              <span className="text-xs font-extrabold text-[#DCB239]">
-                کاتالوگ آنلاین بدون واسطه
-              </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-black text-[#051429]">
-                محصولات منتخب {BRAND.name}
-              </h2>
-            </div>
-
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {PRODUCT_SHOWCASE_TABS.map((tab) => {
-                const active = activeCategory === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => onSelectCategory(tab.key)}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold transition-all ${
-                      active
-                        ? 'bg-[#051429] text-[#DCB239] shadow-md'
-                        : 'bg-slate-100 text-[#4A4A4A] hover:bg-[#DCB239]/20 hover:text-[#051429]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 4-Column Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredProducts.map((product) => (
-              <div
-                key={product.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(5,20,41,0.12)]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {/* Subtle Brand Watermark Badge (matching Saniya Plast product cards) */}
-                  <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#051429]/75 px-2 py-0.5 text-[10px] font-bold text-[#DCB239] backdrop-blur-sm">
-                    {BRAND.name}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-4">
-                  <span className="text-[11px] font-semibold text-slate-400">
-                    {product.categoryLabel}
-                  </span>
-                  <h3 className="mt-1 text-sm font-extrabold text-[#D6B14C] leading-6 group-hover:text-[#051429] transition-colors">
-                    {product.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-slate-500 leading-relaxed flex-1">
-                    {product.specs}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenQuote(product.title)}
-                    className="mt-4 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#051429]/15 bg-slate-50 py-2.5 text-xs font-extrabold text-[#051429] transition-all hover:border-[#051429] hover:bg-[#051429] hover:text-[#DCB239]"
-                  >
-                    <FileText className="h-3.5 w-3.5" />
-                    <span>استعلام قیمت و سفارش</span>
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Section: Magazine / Specialized Guides */}
-      <section id="magazine" className="px-3 sm:px-6 pt-6 pb-20">
+      <section id="magazine" className="px-3 sm:px-6 pt-14 pb-20">
         <div className="mx-auto max-w-[1380px]">
           <div className="flex items-center justify-center gap-4 mb-10">
             <span className="h-px flex-1 max-w-[260px] bg-gradient-to-l from-slate-300 to-transparent" />
