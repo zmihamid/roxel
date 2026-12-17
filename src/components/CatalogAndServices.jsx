@@ -62,7 +62,7 @@ export function ProductCategories({ onSelectCategory }) {
                   <img
                     src={cat.image}
                     alt={cat.title}
-                    className="h-full w-full object-cover"
+                    className={`h-full w-full ${cat.imageClass || 'object-cover'}`}
                   />
                 </div>
               </div>
@@ -134,11 +134,11 @@ export function ProductShowcase({
               key={product.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(5,20,41,0.12)]"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
+              <div className="relative aspect-[4/3] overflow-hidden bg-white border-b border-slate-100">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${product.imageClass || 'object-cover'}`}
                 />
                 {/* Subtle Brand Watermark Badge (matching Saniya Plast product cards) */}
                 <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#051429]/75 px-2 py-0.5 text-[10px] font-bold text-[#DCB239] backdrop-blur-sm">
