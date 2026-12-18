@@ -68,7 +68,7 @@ export function Footer({ onOpenQuote, onSelectCategory }) {
               <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-xs sm:text-sm text-white/85">
                 <div className="flex items-center gap-2">
                   <Building2 className="h-4 w-4 text-[#DCB239] shrink-0" />
-                  <span>دفتر مرکزی: تهرانپارس، مجتمع سیلور</span>
+                  <span>دفتر مرکزی: تهرانپارس، مجتمع کهربا</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Factory className="h-4 w-4 text-[#DCB239] shrink-0" />

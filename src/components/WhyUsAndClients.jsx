@@ -204,6 +204,14 @@ export default function WhyUsAndClients({ onOpenQuote }) {
                   >
                     <span>{BRAND.mobile1}</span>
                   </a>
+                  <span className="text-white/50">|</span>
+                  <a
+                    href={`tel:${BRAND.mobile2Raw}`}
+                    className="inline-flex items-center gap-1.5 font-bold hover:underline"
+                    dir="ltr"
+                  >
+                    <span>{BRAND.mobile2}</span>
+                  </a>
                 </div>
               </div>
 
