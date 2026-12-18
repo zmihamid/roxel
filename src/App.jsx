@@ -10,14 +10,14 @@ import {
   Footer,
   QuoteModal,
   ArticleModal,
-  ProductDetailModal,
+  ProductGalleryModal,
 } from './components/FooterAndModals';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [quoteSubject, setQuoteSubject] = useState(null);
   const [activeArticle, setActiveArticle] = useState(null);
-  const [activeProduct, setActiveProduct] = useState(null);
+  const [galleryProduct, setGalleryProduct] = useState(null);
 
   return (
     <div className="min-h-screen bg-white text-[#4A4A4A]">
@@ -32,7 +32,7 @@ export default function App() {
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
           onOpenQuote={setQuoteSubject}
-          onOpenProduct={setActiveProduct}
+          onOpenGallery={setGalleryProduct}
         />
 
         <WhyUsAndClients onOpenQuote={setQuoteSubject} />
@@ -58,9 +58,9 @@ export default function App() {
         onClose={() => setActiveArticle(null)}
         onOpenQuote={setQuoteSubject}
       />
-      <ProductDetailModal
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
+      <ProductGalleryModal
+        product={galleryProduct}
+        onClose={() => setGalleryProduct(null)}
         onOpenQuote={setQuoteSubject}
       />
     </div>

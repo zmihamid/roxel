@@ -15,6 +15,8 @@ import {
   X,
   Check,
   Building2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { BRAND, NAV_LINKS, PRODUCT_CATEGORIES, TRUST_BADGES } from '../data/siteData';
 import { RoxelLogo } from './Header';
@@ -445,72 +447,166 @@ export function ArticleModal({ article, onClose, onOpenQuote }) {
   );
 }
 
-export function ProductDetailModal({ product, onClose, onOpenQuote }) {
-  if (!product) return null;
+export function ProductGalleryModal({ product, onClose, onOpenQuote }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const slides =
+    product?.gallery?.length > 0
+      ? product.gallery
+      : product
+        ? [{ code: null, src: product.image }]
+        : [];
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [product?.id]);
+
+  useEffect(() => {
+    if (!product) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') {
+        setActiveIndex((prev) => (prev + 1) % slides.length);
+      }
+      if (e.key === 'ArrowRight') {
+        setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [product, slides.length, onClose]);
+
+  if (!product || slides.length === 0) return null;
+
+  const current = slides[activeIndex];
+  const hasMultiple = slides.length > 1;
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % slides.length);
+  };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#051429]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#051429]/75 p-3 sm:p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg overflow-hidden rounded-[24px] bg-white shadow-2xl border border-slate-100"
+        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl border border-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="بستن"
-          className="absolute top-4 left-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100/90 text-[#051429] shadow-sm hover:bg-[#051429] hover:text-white transition-colors"
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <div className="relative h-64 sm:h-72 bg-white border-b border-slate-100">
-          <img
-            src={product.image}
-            alt={product.title}
-            className="h-full w-full object-contain p-4 bg-white"
-          />
-        </div>
-
-        <div className="p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold text-slate-400">
               {product.categoryLabel}
             </span>
-            <span className="rounded-full bg-[#DCB239]/20 border border-[#DCB239]/50 px-3.5 py-1 text-xs font-black text-[#051429]">
-              کد محصول: <span dir="ltr">{product.code}</span>
-            </span>
+            <h3 className="mt-0.5 text-base sm:text-lg font-black text-[#051429] leading-7">
+              {product.title}
+            </h3>
+            {current.code && (
+              <p className="mt-1 text-xs font-bold text-[#91722F]">
+                کد محصول:{' '}
+                <span className="font-black text-[#051429]" dir="ltr">
+                  {current.code}
+                </span>
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="بستن"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-[#051429] hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="relative bg-slate-50">
+          <div className="flex aspect-[4/3] sm:aspect-[16/11] items-center justify-center p-4 sm:p-6">
+            <img
+              src={current.src}
+              alt={
+                current.code
+                  ? `${product.title} — کد ${current.code}`
+                  : product.title
+              }
+              className="max-h-full max-w-full object-contain"
+            />
           </div>
 
-          <h3 className="text-lg sm:text-xl font-black text-[#051429] leading-8">
-            {product.title}
-          </h3>
+          {hasMultiple && (
+            <>
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="اسلاید قبلی"
+                className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#051429] shadow-md transition-all hover:bg-[#051429] hover:text-[#DCB239]"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="اسلاید بعدی"
+                className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#051429] shadow-md transition-all hover:bg-[#051429] hover:text-[#DCB239]"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+            </>
+          )}
+        </div>
 
-          <p className="text-sm text-slate-600 leading-7">
-            {product.specs}
+        {hasMultiple && (
+          <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-4 py-3 no-scrollbar">
+            {slides.map((slide, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={`${slide.code || 'img'}-${idx}`}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition-all ${
+                    active
+                      ? 'border-[#DCB239] shadow-md'
+                      : 'border-slate-200 opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={slide.src}
+                    alt={slide.code || product.title}
+                    className="h-full w-full object-cover"
+                  />
+                  {slide.code && (
+                    <span className="absolute inset-x-0 bottom-0 bg-[#051429]/75 py-0.5 text-center text-[9px] font-bold text-white">
+                      {slide.code}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:px-6">
+          <p className="text-center sm:text-right text-xs text-slate-500">
+            {hasMultiple
+              ? `${activeIndex + 1} از ${slides.length} تصویر`
+              : 'تصویر محصول'}
           </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenQuote(`${product.title} (کد: ${product.code})`);
-              }}
-              className="flex-1 cursor-pointer rounded-xl bg-[#051429] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#DCB239] shadow-md transition-all hover:bg-[#0A1D33]"
-            >
-              استعلام قیمت و سفارش
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="cursor-pointer rounded-xl border border-slate-200 px-5 py-3 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors"
-            >
-              بستن
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenQuote(product.title);
+            }}
+            className="cursor-pointer rounded-xl bg-[#051429] px-5 py-2.5 text-xs font-extrabold text-[#DCB239] transition-colors hover:bg-[#0A1D33]"
+          >
+            استعلام قیمت این محصول
+          </button>
         </div>
       </div>
     </div>
