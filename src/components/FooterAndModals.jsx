@@ -72,7 +72,7 @@ export function Footer({ onOpenQuote, onSelectCategory }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Factory className="h-4 w-4 text-[#DCB239] shrink-0" />
-                  <span>کارخانه: باقرشهر، مجتمع صنعتی فرخی</span>
+                  <span>کارخانه: باقرشهر، مجتمع صنعتی فاخر</span>
                 </div>
               </div>
             </div>

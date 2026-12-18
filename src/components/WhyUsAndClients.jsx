@@ -258,20 +258,28 @@ export default function WhyUsAndClients({ onOpenQuote }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
-                    href={`tel:${BRAND.mobile2Raw}`}
+                    href={`tel:${BRAND.hqPhoneRaw}`}
                     className="inline-flex items-center gap-1.5 font-extrabold hover:text-[#DCB239] transition-colors"
                     dir="ltr"
                   >
-                    <span>{BRAND.mobile2}</span>
+                    <span>{BRAND.hqPhone}</span>
                     <Phone className="h-4 w-4 text-[#DCB239]" />
                   </a>
                   <span className="text-white/40">|</span>
                   <a
-                    href={`tel:${BRAND.hqPhoneRaw}`}
+                    href={`tel:${BRAND.mobile1Raw}`}
                     className="inline-flex items-center gap-1.5 font-bold hover:text-[#DCB239] transition-colors"
                     dir="ltr"
                   >
-                    <span>{BRAND.hqPhone}</span>
+                    <span>{BRAND.mobile1}</span>
+                  </a>
+                  <span className="text-white/40">|</span>
+                  <a
+                    href={`tel:${BRAND.mobile2Raw}`}
+                    className="inline-flex items-center gap-1.5 font-bold hover:text-[#DCB239] transition-colors"
+                    dir="ltr"
+                  >
+                    <span>{BRAND.mobile2}</span>
                   </a>
                 </div>
               </div>
