@@ -444,3 +444,75 @@ export function ArticleModal({ article, onClose, onOpenQuote }) {
     </div>
   );
 }
+
+export function ProductDetailModal({ product, onClose, onOpenQuote }) {
+  if (!product) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#051429]/75 p-4 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-lg overflow-hidden rounded-[24px] bg-white shadow-2xl border border-slate-100"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="بستن"
+          className="absolute top-4 left-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100/90 text-[#051429] shadow-sm hover:bg-[#051429] hover:text-white transition-colors"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        <div className="relative h-64 sm:h-72 bg-white border-b border-slate-100">
+          <img
+            src={product.image}
+            alt={product.title}
+            className="h-full w-full object-contain p-4 bg-white"
+          />
+        </div>
+
+        <div className="p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+              {product.categoryLabel}
+            </span>
+            <span className="rounded-full bg-[#DCB239]/20 border border-[#DCB239]/50 px-3.5 py-1 text-xs font-black text-[#051429]">
+              کد محصول: <span dir="ltr">{product.code}</span>
+            </span>
+          </div>
+
+          <h3 className="text-lg sm:text-xl font-black text-[#051429] leading-8">
+            {product.title}
+          </h3>
+
+          <p className="text-sm text-slate-600 leading-7">
+            {product.specs}
+          </p>
+
+          <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenQuote(`${product.title} (کد: ${product.code})`);
+              }}
+              className="flex-1 cursor-pointer rounded-xl bg-[#051429] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#DCB239] shadow-md transition-all hover:bg-[#0A1D33]"
+            >
+              استعلام قیمت و سفارش
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-xl border border-slate-200 px-5 py-3 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              بستن
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

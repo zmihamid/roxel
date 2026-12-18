@@ -5,6 +5,7 @@ import {
   Clock,
   Sparkles,
   FileText,
+  Eye,
 } from 'lucide-react';
 import {
   BRAND,
@@ -86,6 +87,7 @@ export function ProductShowcase({
   activeCategory,
   onSelectCategory,
   onOpenQuote,
+  onOpenProduct,
 }) {
   const filteredProducts =
     activeCategory === 'all'
@@ -140,10 +142,6 @@ export function ProductShowcase({
                   alt={product.title}
                   className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${product.imageClass || 'object-cover'}`}
                 />
-                {/* Subtle Brand Watermark Badge (matching Saniya Plast product cards) */}
-                <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#051429]/75 px-2 py-0.5 text-[10px] font-bold text-[#DCB239] backdrop-blur-sm">
-                  {BRAND.name}
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-4">
@@ -159,11 +157,19 @@ export function ProductShowcase({
 
                 <button
                   type="button"
-                  onClick={() => onOpenQuote(product.title)}
+                  onClick={() => onOpenQuote(`${product.title} (${product.code})`)}
                   className="mt-4 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#051429]/15 bg-slate-50 py-2.5 text-xs font-extrabold text-[#051429] transition-all hover:border-[#051429] hover:bg-[#051429] hover:text-[#DCB239]"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span>استعلام قیمت و سفارش</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenProduct(product)}
+                  className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#051429]/15 bg-slate-50 py-2.5 text-xs font-extrabold text-[#051429] transition-all hover:border-[#051429] hover:bg-[#051429] hover:text-[#DCB239]"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>مشاهده محصول و کد</span>
                 </button>
               </div>
             </div>
